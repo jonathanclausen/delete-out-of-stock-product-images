@@ -1,0 +1,436 @@
+/* ==========================================================================
+   DOSPI — Delete Out-of-Stock Product Images — Admin Styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Wrapper & heading
+   -------------------------------------------------------------------------- */
+.dospi-wrap h1.wp-heading-inline {
+	margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation tabs
+   -------------------------------------------------------------------------- */
+.dospi-nav {
+	margin-top: 8px;
+	margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Inline notice (below the tabs)
+   -------------------------------------------------------------------------- */
+.dospi-inline-notice {
+	margin-bottom: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Stats cards
+   -------------------------------------------------------------------------- */
+.dospi-cards {
+	display: flex;
+	gap: 16px;
+	margin: 20px 0 24px;
+	flex-wrap: wrap;
+}
+
+.dospi-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 20px 24px;
+	min-width: 150px;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+	transition: box-shadow .15s ease;
+}
+
+.dospi-card:hover {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .1);
+}
+
+.dospi-card__number {
+	font-size: 28px;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.2;
+}
+
+.dospi-card__label {
+	font-size: 11px;
+	color: #787c82;
+	text-transform: uppercase;
+	letter-spacing: .6px;
+	margin-top: 6px;
+}
+
+.dospi-card--alert .dospi-card__number {
+	color: #d63638;
+}
+
+.dospi-card--green .dospi-card__number {
+	color: #00a32a;
+}
+
+/* --------------------------------------------------------------------------
+   Section headers
+   -------------------------------------------------------------------------- */
+.dospi-section-header {
+	margin-top: 32px;
+	margin-bottom: 8px;
+}
+
+.dospi-section-header h2 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.dospi-section-header--upcoming {
+	margin-top: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Toolbar (bulk actions row)
+   -------------------------------------------------------------------------- */
+.dospi-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 8px;
+}
+
+.dospi-select-all-label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Badges
+   -------------------------------------------------------------------------- */
+.dospi-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 20px;
+	padding: 1px 9px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: middle;
+}
+
+.dospi-badge--red  { background: #d63638; color: #fff; }
+.dospi-badge--blue { background: #2271b1; color: #fff; }
+
+/* --------------------------------------------------------------------------
+   Pending & history tables
+   -------------------------------------------------------------------------- */
+.dospi-table th,
+.dospi-table td {
+	vertical-align: middle;
+}
+
+/* Column widths — pending table */
+.dospi-table .check-column      { width: 36px; }
+.dospi-table .column-product    { width: 28%; }
+.dospi-table .column-oos-since  { width: 12%; }
+.dospi-table .column-days       { width: 10%; }
+.dospi-table .column-gallery    { width: 20%; }
+.dospi-table .column-size       { width: 10%; }
+.dospi-table .column-actions    { width: 130px; }
+
+/* Column widths — history table */
+.dospi-table--history .column-date     { width: 160px; }
+.dospi-table--history .column-product  { width: 20%; }
+.dospi-table--history .column-sku      { width: 100px; }
+.dospi-table--history .column-filename { width: auto; }
+.dospi-table--history .column-size     { width: 90px; }
+.dospi-table--history .column-type     { width: 100px; }
+
+/* Product cell */
+.dospi-product-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.dospi-product-thumb img {
+	width: 40px;
+	height: 40px;
+	object-fit: cover;
+	border-radius: 3px;
+	display: block;
+}
+
+.dospi-no-thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: #f0f0f1;
+	border-radius: 3px;
+	color: #787c82;
+	font-size: 18px;
+}
+
+.dospi-product-info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.dospi-sku {
+	font-size: 11px;
+	color: #787c82;
+}
+
+/* Days badge */
+.dospi-days {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.dospi-days--red    { background: #fce8e8; color: #b32d2e; }
+.dospi-days--yellow { background: #fef9e7; color: #8a6d00; }
+
+/* Gallery thumbnails */
+.dospi-gallery-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 3px;
+	margin-bottom: 4px;
+}
+
+.dospi-gallery-thumbs img {
+	width: 32px;
+	height: 32px;
+	object-fit: cover;
+	border-radius: 2px;
+	border: 1px solid #dcdcde;
+}
+
+.dospi-gallery-more {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	background: #f0f0f1;
+	border-radius: 2px;
+	border: 1px solid #dcdcde;
+	font-size: 10px;
+	color: #787c82;
+	font-weight: 600;
+}
+
+.dospi-gallery-count {
+	font-size: 11px;
+	color: #787c82;
+}
+
+/* Filename (truncate long paths) */
+.dospi-filename {
+	font-size: 12px;
+	font-family: monospace;
+	word-break: break-all;
+}
+
+/* Deleted product label */
+.dospi-deleted-label {
+	font-size: 11px;
+	color: #a00;
+	margin-left: 4px;
+}
+
+/* Type badge */
+.dospi-type-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+}
+
+.dospi-type-badge--manual    { background: #edfaef; color: #1a6b2b; }
+.dospi-type-badge--automatic { background: #e8f4fd; color: #0a4b8a; }
+.dospi-type-badge--bulk      { background: #fff4e5; color: #8a4b00; }
+
+/* --------------------------------------------------------------------------
+   Empty state
+   -------------------------------------------------------------------------- */
+.dospi-empty-state {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 48px 32px;
+	text-align: center;
+	margin: 24px 0;
+}
+
+.dospi-empty-state__icon {
+	font-size: 40px;
+	line-height: 1;
+	margin-bottom: 12px;
+}
+
+.dospi-empty-state h3 {
+	margin: 0 0 8px;
+	font-size: 16px;
+	color: #1d2327;
+}
+
+.dospi-empty-state p {
+	color: #787c82;
+	font-size: 14px;
+	margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Settings layout (two-column)
+   -------------------------------------------------------------------------- */
+.dospi-settings-layout {
+	display: flex;
+	gap: 32px;
+	align-items: flex-start;
+	margin-top: 8px;
+}
+
+.dospi-settings-main {
+	flex: 1;
+	min-width: 0;
+}
+
+.dospi-settings-sidebar {
+	width: 280px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Sidebar boxes */
+.dospi-sidebar-box {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 16px 20px;
+}
+
+.dospi-sidebar-box h3 {
+	margin-top: 0;
+	margin-bottom: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.dospi-sidebar-box p.description {
+	margin-top: 0;
+}
+
+.dospi-sidebar-box--info {
+	background: #f0f6fc;
+	border-color: #c3d9f0;
+}
+
+.dospi-sidebar-box--info ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.dospi-sidebar-box--info li {
+	font-size: 13px;
+	color: #1d2327;
+	margin-bottom: 6px;
+	line-height: 1.5;
+}
+
+/* Last run info list */
+.dospi-last-run-info {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dospi-last-run-info li {
+	display: flex;
+	justify-content: space-between;
+	padding: 4px 0;
+	font-size: 13px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.dospi-last-run-info li:last-child {
+	border-bottom: none;
+}
+
+.dospi-last-run-info__label {
+	color: #787c82;
+	font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Dynamic notices (JS-injected)
+   -------------------------------------------------------------------------- */
+.dospi-js-notice {
+	margin: 16px 0 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Delete button loading state
+   -------------------------------------------------------------------------- */
+.dospi-delete-btn.is-loading {
+	opacity: .6;
+	pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Row fade-out animation
+   -------------------------------------------------------------------------- */
+.dospi-product-row.is-removing {
+	opacity: 0;
+	transition: opacity .3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 960px) {
+	.dospi-settings-layout {
+		flex-direction: column;
+	}
+
+	.dospi-settings-sidebar {
+		width: 100%;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.dospi-cards {
+		flex-direction: column;
+	}
+
+	.dospi-card {
+		min-width: unset;
+	}
+
+	.dospi-toolbar {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
